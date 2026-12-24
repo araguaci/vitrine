@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vitrine · Artes do Sul</title>
+  <meta name="description" content="Projetos da Artes do Sul para abrir e usar no navegador, sem instalar nada.">
+  <meta name="theme-color" content="#ff7f50">
+  <link rel="canonical" href="https://araguaci.github.io/vitrine/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Vitrine · Artes do Sul">
+  <meta property="og:description" content="Projetos para abrir e usar no navegador, sem instalar nada.">
+  <meta property="og:url" content="https://araguaci.github.io/vitrine/">
+  <meta property="og:image" content="https://araguaci.github.io/vitrine/capas/earth-rainbow-bridge.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;600&family=Rozha+One&display=swap">
+  <style>
+    :root { --coral: #ff7f50; --vinho: #691345; --tinta: #35071f; --claro: #fff1ea; }
+    * { box-sizing: border-box; margin: 0; }
+    body { background: var(--coral); color: var(--tinta); font: 400 1.125rem/1.5 "Familjen Grotesk", "Segoe UI", sans-serif; }
+    a { color: inherit; }
+    .pagina { max-width: 1240px; margin: 0 auto; padding: clamp(1.25rem, 4vw, 3.5rem); }
+    h1, strong, .sem-capa { font-family: "Rozha One", Georgia, serif; font-weight: 400; }
+    header { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1rem 3rem; }
+    h1 { font-size: clamp(4.5rem, 17vw, 13rem); line-height: .8; letter-spacing: -.03em; margin-left: -.04em; }
+    header p { max-width: 24ch; font-size: 1.25rem; line-height: 1.35; }
+    ul { list-style: none; padding: 0; margin-top: clamp(2.5rem, 6vw, 5rem); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(2.25rem, 5vw, 4rem) clamp(1.25rem, 3vw, 2.5rem); }
+    li a { display: block; text-decoration: none; }
+    .capa { display: block; aspect-ratio: 884 / 629; background: var(--vinho); overflow: hidden; }
+    .capa img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .5s cubic-bezier(.2, .7, .2, 1); }
+    .sem-capa { display: grid; place-items: center; height: 100%; color: var(--coral); font-size: clamp(6rem, 18vw, 13rem); line-height: 1; }
+    .texto { display: block; padding-top: 1rem; max-width: 46ch; }
+    .texto > * { display: block; }
+    strong { font-size: clamp(1.6rem, 3vw, 2.25rem); line-height: 1.1; margin-bottom: .4rem; }
+    em { font-style: normal; font-weight: 600; margin-top: .6rem; text-decoration: underline; text-underline-offset: .25em; text-decoration-thickness: 2px; }
+    li a:hover img { transform: scale(1.03); }
+    a:focus-visible { outline: 3px solid var(--tinta); outline-offset: 6px; }
+    li:first-child { grid-column: 1 / -1; }
+    li:first-child a { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: clamp(1.25rem, 3vw, 2.5rem); align-items: end; }
+    li:first-child .texto { padding: 0; }
+    li:first-child strong { font-size: clamp(2rem, 4.5vw, 3.5rem); line-height: 1; margin-bottom: .75rem; }
+    footer { background: var(--vinho); color: var(--claro); }
+    footer .pagina { display: flex; flex-wrap: wrap; gap: .75rem 2rem; padding-block: 2rem; }
+    @media (max-width: 680px) {
+      ul, li:first-child a { grid-template-columns: minmax(0, 1fr); }
+      header p { max-width: none; }
+    }
+    @media (prefers-reduced-motion: reduce) { .capa img { transition: none; } li a:hover img { transform: none; } }
+  </style>
+</head>
+<body>
+  <main class="pagina">
+    <header>
+      <h1>Vitrine</h1>
+      <p>Projetos da Artes do Sul para abrir e usar no navegador, sem instalar nada.</p>
+    </header>
+    <ul>
+      <li><a href="https://araguaci.github.io/earth-rainbow-bridge/">
+        <span class="capa"><img src="./capas/earth-rainbow-bridge.jpg" alt="" width="884" height="629" loading="lazy"></span>
+        <span class="texto"><strong>Terra Earth Gaia</strong>
+        <span>Globo 3D com ponte arco-íris, música em 432 Hz e guia de respiração.</span>
+        <em>Abrir</em></span>
+      </a></li>
+      <li><a href="https://araguaci.github.io/design-fundamentals/">
+        <span class="capa"><img src="./capas/design-fundamentals.jpg" alt="" width="884" height="629" loading="lazy"></span>
+        <span class="texto"><strong>Design Fundamentals</strong>
+        <span>Cor, tipografia, hierarquia, contraste e alinhamento, com laboratórios para testar.</span>
+        <em>Abrir</em></span>
+      </a></li>
+      <li><a href="https://araguaci.github.io/mandala/">
+        <span class="capa"><img src="./capas/mandala.jpg" alt="" width="884" height="629" loading="lazy"></span>
+        <span class="texto"><strong>Mandala</strong>
+        <span>164 imagens para meditar, com som, timer e modo de tela cheia.</span>
+        <em>Abrir</em></span>
+      </a></li>
+    </ul>
+  </main>
+  <footer>
+    <div class="pagina">
+      <a href="https://artesdosul.com/">artesdosul.com</a>
+      <a href="https://araguaci.github.io/">Diário dev</a>
+      <a href="https://github.com/araguaci">GitHub</a>
+    </div>
+  </footer>
+</body>
+</html>

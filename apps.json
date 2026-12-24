@@ -1,0 +1,46 @@
+[
+  {
+    "nome": "earth-rainbow-bridge",
+    "titulo": "Terra Earth Gaia",
+    "descricao": "Globo 3D com ponte arco-íris, música em 432 Hz e guia de respiração.",
+    "url": "https://araguaci.github.io/earth-rainbow-bridge/"
+  },
+  {
+    "nome": "design-fundamentals",
+    "titulo": "Design Fundamentals",
+    "descricao": "Cor, tipografia, hierarquia, contraste e alinhamento, com laboratórios para testar.",
+    "url": "https://araguaci.github.io/design-fundamentals/"
+  },
+  {
+    "nome": "mandala",
+    "titulo": "Mandala",
+    "descricao": "164 imagens para meditar, com som, timer e modo de tela cheia.",
+    "url": "https://araguaci.github.io/mandala/"
+  },
+  {
+    "nome": "viking-wisdom",
+    "titulo": "Sabedoria Viking",
+    "descricao": "217 passagens das sagas e do Hávamál, com lições práticas e diário."
+  },
+  {
+    "nome": "sovereign-nations",
+    "titulo": "Sovereign Nations",
+    "descricao": "Os povos nativos norte-americanos, seus territórios ancestrais e suas línguas."
+  },
+  {
+    "nome": "lapidarium-angelicum",
+    "titulo": "Lapidarium Angelicum",
+    "descricao": "Anjos e pedras nas tradições literárias."
+  },
+  {
+    "nome": "forja",
+    "titulo": "A Forja do Propósito",
+    "descricao": "Leitura interativa sobre caráter, disciplina e vocação, com caderno privado."
+  },
+  {
+    "nome": "miaudia",
+    "titulo": "Miaudia",
+    "descricao": "Monte um gato do seu jeito e passe o dia brincando com ele.",
+    "oficial": "https://miaudia.artesdosul.com/"
+  }
+]
