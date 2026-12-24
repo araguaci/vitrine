@@ -32,13 +32,15 @@ def parar(msg):
     sys.exit(f"\nPAREI: {msg}\nNada foi publicado.")
 
 
-def rodar(cmd, pasta):
+def rodar(cmd, pasta, tolerar=False):
     print("\n>", " ".join(cmd))
     exe = shutil.which(cmd[0])  # no Windows, encontra npm.cmd, pnpm.cmd...
     if not exe:
         parar(f"não encontrei o programa {cmd[0]}. Instale e tente de novo.")
-    if subprocess.run([exe, *cmd[1:]], cwd=pasta).returncode:
+    ok = subprocess.run([exe, *cmd[1:]], cwd=pasta).returncode == 0
+    if not ok and not tolerar:
         parar("o comando acima falhou. Veja a mensagem de erro.")
+    return ok
 
 
 def ler_apps():
@@ -83,13 +85,18 @@ def publicar(nome, projeto):
         parar("este script só compila projetos Vite.")
 
     pnpm = (projeto / "pnpm-lock.yaml").is_file()
-    if not (projeto / "node_modules").is_dir():
-        if pnpm:
-            rodar(["pnpm", "install", "--frozen-lockfile"], projeto)
-        elif (projeto / "package-lock.json").is_file():
-            rodar(["npm", "ci"], projeto)
-        else:
-            rodar(["npm", "install", "--no-package-lock"], projeto)
+    # Projetos do AI Studio pedem um esbuild antigo, só para o servidor, e o npm recusa.
+    # --force aceita essa diferença e ainda instala as dependências indiretas (react-is, por exemplo).
+    if pnpm:
+        instalar = ["pnpm", "install", "--frozen-lockfile"]
+    elif (projeto / "package-lock.json").is_file():
+        instalar = ["npm", "ci", "--force"]
+    else:
+        instalar = ["npm", "install", "--no-package-lock", "--force"]
+    # Confere o Vite, e não só a pasta: uma instalação interrompida deixa node_modules pela metade.
+    instalou = not (projeto / "node_modules" / "vite" / "package.json").is_file()
+    if instalou:
+        rodar(instalar, projeto)
 
     base = f"/{REPO}/{nome}/"
     saida = projeto / app.get("saida", "dist")
@@ -97,7 +104,11 @@ def publicar(nome, projeto):
         parar('"saida", no apps.json, precisa ser uma pasta dentro do projeto.')
     # No Git Bash, MSYS_NO_PATHCONV evita que /vitrine/... vire um caminho do Windows.
     os.environ["MSYS_NO_PATHCONV"] = "1"
-    rodar((["pnpm", "exec"] if pnpm else ["npx", "--no-install"]) + ["vite", "build", f"--base={base}"], projeto)
+    compilar = (["pnpm", "exec"] if pnpm else ["npx", "--no-install"]) + ["vite", "build", f"--base={base}"]
+    if not rodar(compilar, projeto, tolerar=not instalou):
+        print("\nO build falhou. Vou completar as dependências e tentar mais uma vez.")
+        rodar(instalar, projeto)
+        rodar(compilar, projeto)
     if not (saida / "index.html").is_file():
         parar(f'não encontrei {saida / "index.html"}. Ajuste "saida" no apps.json.')
 

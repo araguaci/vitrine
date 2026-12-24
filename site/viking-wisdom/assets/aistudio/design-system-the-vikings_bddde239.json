@@ -1,0 +1,243 @@
+{
+  "metadata": {
+    "name": "Sound of Valhalla Design System",
+    "version": "1.0.0",
+    "description": "A visceral and atmospheric design system inspired by Norse legends. It balances the sub-zero cold of the North Sea with the warm, fire-lit intensity of the mead hall and the rhythmic weight of Viking drums.",
+    "designPhilosophy": "Frozen Blood & Carved Runes: Using charcoal-grey and deep-fjord foundations to make fire-amber and cold-steel accents pop. Typography follows a hierarchy of runic impact and oral tradition storytelling.",
+    "targetMarket": "Global",
+    "frameworks": ["React", "TailwindCSS", "GSAP"]
+  },
+  "visualIdentity": {
+    "aesthetic": "Sound of Valhalla (Frozen fjord & Fire)",
+    "prompt": "Cinematic wide shot of a Viking longship entering a frozen fjord at dawn, carved runic prow, fire-amber torches reflecting on sub-zero dark water, charcoal-grey mountains and bone-white snow, visceral atmosphere of fur and weathered wood, 8k, mythic and harsh."
+  },
+  
+  "foundations": {
+    "colors": {
+      "palette": {
+        "elements": {
+          "fjord-blue": "#0A2647",
+          "deep-sea": "#061323",
+          "cold-white": "#F0F4F8",
+          "ash-gray": "#4B5563",
+          "charcoal": "#1F2937"
+        },
+        "war-hall": {
+          "fire-amber": "#E68A00",
+          "mead-gold": "#C69C2D",
+          "blood-red": "#8B0000",
+          "forged-steel": "#9CA3AF",
+          "bone-white": "#E5E7EB"
+        },
+        "semantic": {
+          "background": {
+            "primary": "#061323",
+            "secondary": "#0A2647",
+            "tertiary": "#1F2937",
+            "glass": "rgba(6, 19, 35, 0.85)",
+            "mist": "linear-gradient(180deg, rgba(240, 244, 248, 0.05) 0%, transparent 100%)"
+          },
+          "foreground": {
+            "primary": "#F0F4F8",
+            "secondary": "#9CA3AF",
+            "muted": "rgba(240, 244, 248, 0.4)",
+            "faint": "rgba(240, 244, 248, 0.15)",
+            "accent": "#E68A00"
+          },
+          "borders": {
+            "default": "rgba(156, 163, 175, 0.2)",
+            "subtle": "rgba(156, 163, 175, 0.1)",
+            "strong": "rgba(230, 138, 0, 0.5)",
+            "runic": "1px solid #C69C2D"
+          },
+          "status": {
+            "success": "#2D4B31",
+            "warning": "#C69C2D",
+            "error": "#8B0000",
+            "info": "#0A2647"
+          }
+        }
+      },
+      "themes": {
+        "valhalla-hall": {
+          "bg": "#061323",
+          "text": "#F0F4F8",
+          "accent": "#E68A00",
+          "glow": "0 0 20px rgba(230, 138, 0, 0.3)"
+        },
+        "frozen-north": {
+          "bg": "#F0F4F8",
+          "text": "#061323",
+          "accent": "#0A2647",
+          "border": "#9CA3AF"
+        }
+      }
+    },
+    
+    "typography": {
+      "fontFamilies": {
+        "display": "'Norse', 'Viking-Regular', serif",
+        "body": "'Crimson Text', 'Spectral', serif",
+        "runic": "'Elder Futhark', 'Feltro', monospace",
+        "mono": "'JetBrains Mono', monospace"
+      },
+      "fontSizes": {
+        "xs": "0.75rem",
+        "sm": "0.9rem",
+        "base": "1.05rem",
+        "lg": "1.3rem",
+        "xl": "1.6rem",
+        "2xl": "2.5rem",
+        "3xl": "4.5rem",
+        "display": "clamp(3.5rem, 15vw, 11rem)"
+      },
+      "fontWeights": {
+        "light": 300,
+        "normal": 400,
+        "medium": 500,
+        "bold": 700,
+        "black": 900
+      },
+      "lineHeights": {
+        "none": 1,
+        "tight": 1.1,
+        "normal": 1.6,
+        "relaxed": 1.8
+      },
+      "letterSpacing": {
+        "tight": "-0.04em",
+        "normal": "0em",
+        "wide": "0.08em",
+        "widest": "0.3em"
+      }
+    },
+    
+    "borderRadius": {
+      "none": "0",
+      "sm": "1px",
+      "chiseled": "2px"
+    },
+    
+    "shadows": {
+      "strategy": "harsh-edges",
+      "tokens": {
+        "none": "none",
+        "low": "2px 2px 0px rgba(0,0,0,1)",
+        "high": "8px 8px 0px rgba(0,0,0,1)",
+        "amber-glow": "0 0 25px rgba(230, 138, 0, 0.4)"
+      }
+    }
+  },
+  
+  "navigationExperience": {
+    "scroll": {
+      "behavior": "smooth",
+      "indicator": {
+        "style": "runic-scroll",
+        "color": "#E68A00"
+      }
+    },
+    "cursor": {
+      "interactive": {
+        "type": "axe-strike",
+        "color": "#9CA3AF",
+        "size": "12px",
+        "glow": "0 0 10px #E68A00"
+      }
+    },
+    "transitions": {
+      "type": "mist-reveal",
+      "duration": "900ms",
+      "ease": "power2.inOut"
+    }
+  },
+  
+  "components": {
+    "button": {
+      "base": {
+        "fontFamily": "var(--font-display)",
+        "fontWeight": "var(--font-weight-black)",
+        "textTransform": "uppercase",
+        "letterSpacing": "var(--letter-spacing-widest)",
+        "border": "2px solid #9CA3AF",
+        "transition": "all 0.3s cubic-bezier(0.19, 1, 0.22, 1)"
+      },
+      "variants": {
+        "viking": {
+          "background": "transparent",
+          "color": "#9CA3AF",
+          "hover": {
+            "background": "#9CA3AF",
+            "color": "#061323",
+            "boxShadow": "var(--shadow-high)",
+            "transform": "skewX(-10deg)"
+          }
+        },
+        "warrior": {
+          "background": "#E68A00",
+          "color": "#061323",
+          "borderColor": "#E68A00",
+          "hover": {
+            "background": "#8B0000",
+            "borderColor": "#8B0000",
+            "color": "#F0F4F8",
+            "boxShadow": "var(--shadow-amber-glow)"
+          }
+        }
+      }
+    },
+    "card": {
+      "base": {
+        "background": "rgba(10, 38, 71, 0.7)",
+        "border": "1px solid rgba(156, 163, 175, 0.2)",
+        "padding": "var(--spacing-10)",
+        "backgroundImage": "url('/textures/weathered_wood.png')",
+        "position": "relative"
+      },
+      "hover": {
+        "borderColor": "#E68A00",
+        "boxShadow": "var(--shadow-amber-glow)"
+      }
+    },
+    "hud": {
+      "background": "rgba(230, 138, 0, 0.05)",
+      "border": "1px solid rgba(230, 138, 0, 0.15)",
+      "color": "var(--color-war-hall-fire-amber)",
+      "fontFamily": "var(--font-runic)",
+      "fontSize": "11px"
+    }
+  },
+  
+  "animations": {
+    "thunderClap": {
+      "keyframes": {
+        "0%": { "filter": "brightness(1) contrast(1)" },
+        "10%": { "filter": "brightness(5) contrast(2)" },
+        "20%": { "filter": "brightness(1) contrast(1.5)" },
+        "100%": { "filter": "brightness(1) contrast(1)" }
+      },
+      "duration": "0.8s"
+    },
+    "mistDrift": {
+      "keyframes": {
+        "0%": { "backgroundPosition": "0% 0%" },
+        "100%": { "backgroundPosition": "100% 100%" }
+      },
+      "duration": "60s",
+      "linear": true
+    }
+  },
+  
+  "iconography": {
+    "library": "Norse Glyphs",
+    "style": "Carved / Rough-edged / Symmetrical",
+    "essential": ["Yggdrasil", "Valknut", "Mjöllnir", "Longship", "Raven", "Wolf"]
+  },
+  
+  "designPrinciples": {
+    "viscerality": "Raw and tattered edges; use textures of fur, wood, and iron",
+    "rhythm": "Heavy rhythmic layouts mirroring drum beats and oars",
+    "mythic": "Integrate runic patterns as decorative borders and separators",
+    "survival": "Minimalist HUD-like readouts during combat or intense storytelling"
+  }
+}
